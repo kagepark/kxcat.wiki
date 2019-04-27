@@ -24,13 +24,13 @@ $ vi sbin/server_list.cfg
 </pre>
 
 === example1) MGT node can access BMC IP ===
-{{
-1|0c:c4:7a:f3:ae:44|
-2|ac:1f:6b:09:a0:9c|
-3|0c:c4:7a:f2:d2:46|
-4|0c:c4:7a:f3:ae:5a|
-5|0c:c4:7a:f3:ae:50|
-}}
+<pre class="bash">
+$ cat sbin/server_list.cfg
+1|0b:c4:7a:ae:f3:51|
+2|0b:c4:7a:ae:f3:43|
+3|ab:1f:6b:a0:93:9c|
+4|0c:c4:7a:a3:fe:5a|
+</pre>
 
 
 <pre class="bash">
@@ -50,4 +50,32 @@ netnode−0001 10.4.150.1 10.4.2.1 0b:c4:7a:ae:f3:51
 netnode−0002 10.4.150.2 10.4.2.2 0b:c4:7a:ae:f3:43
 netnode−0003 10.4.150.3 10.4.2.3 ab:1f:6b:a0:93:9c
    test−0001 10.4.151.4 10.4.1.1 0c:c4:7a:a3:fe:5a
+</pre>
+
+=== example2) MGT node can't directly access BMC IP. So add manage IP address for handle BMC IP ===
+<pre class="bash">
+$ cat sbin/server_list.cfg
+1|0b:c4:7a:ae:f3:51|10.16.1.1
+2|0b:c4:7a:ae:f3:43|10.16.1.2
+3|ab:1f:6b:a0:93:9c|10.16.1.3
+4|0c:c4:7a:a3:fe:5a|10.16.1.4
+</pre>
+
+<pre class="bash">
+$ xcat nodes
+Nodes       Hostname          Alias     Mode H.C. OS State
+n00001  netnode−0002                 netboot ipmi netbooting
+n00002  netnode−0003                 netboot ipmi booted
+n00003     test−0001 aliastest−0001     boot ipmi booted
+n00004  netnode−0001                 netboot ipmi booted
+</pre>
+
+
+<pre class="bash">
+$ kxcat hosts
+    hostname     BMC IP  Node IP          Node MAC
+netnode−0001 10.16.1.1 10.4.2.1 0b:c4:7a:ae:f3:51
+netnode−0002 10.16.1.2 10.4.2.2 0b:c4:7a:ae:f3:43
+netnode−0003 10.16.1.3 10.4.2.3 ab:1f:6b:a0:93:9c
+   test−0001 10.16.1.4 10.4.1.1 0c:c4:7a:a3:fe:5a
 </pre>
