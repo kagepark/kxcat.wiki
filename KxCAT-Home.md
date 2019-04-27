@@ -10,3 +10,5 @@ It will support CentOS 7.x and diskless and diskful compute node.
 
 I will keep update simple manual how to use it when I have a extra time.
 Sorry about slow update.
+
+![OverView](https://drive.google.com/file/d/1_LhPjIQ0k7OW95hxziNgeX7d-FhJxmN5/view?usp=sharing)
