@@ -7,3 +7,6 @@ Now it looks coverup many function of xCAT and reduce engineer's mistake of xCAT
 If some of user want experience of HPC system then this will help to you how HPC it works and what is it.
 It tested on CentOS 7.4 base.
 It will support CentOS 7.x and diskless and diskful compute node.
+
+I will keep update simple manual how to use it when I have a extra time.
+Sorry about slow update.
