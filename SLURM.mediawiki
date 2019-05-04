@@ -78,3 +78,24 @@ StdIn=/dev/null
 StdOut=/global/work/hpcg/hpcg/build/bin/test-srun.133.out
 Power=
 </pre>
+
+== submit a Queue file ==
+<pre class="shell">
+# kxcat qsub hpcg.q
+Submitted batch job 136
+</pre>
+
+== delete a Queue ==
+<pre class="shell">
+# kxcat qdel 137
+</pre>
+
+== Change state to maintain(drain) ==
+<pre class="shell">
+# kxcat slurm_drain netnode-[0001-0003] "maintain"
+</pre>
+
+== Change state to normal (idle) ==
+<pre class="shell">
+# kxcat slurm_clean netnode-[0001-0003] "test"
+</pre>
