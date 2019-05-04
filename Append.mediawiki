@@ -6,3 +6,56 @@ Download i40e driver source intel site.
 3. update <group name> image with "kxcat update <group name>" command
 4. kxcat power reset <group name>
 </pre>
+
+== missing file or directory on Diskless image ==
+=== check exlist file path ===
+<pre class="shell">
+# kxcat groups netnode
+grouptype=static
+ip=|10.4.((($1/256)%256)+0).(($1%256)+200)|
+members=
+otherinterfaces=|netnode(sprintf('-%04d',$1))-ib0:10.7.((($1/256)%256)+0).(($1%256)+200)|
+exlist=/install/groups/netnode/env/compute.centos7.exlist
+imagetype=linux
+osarch=x86_64
+osdistroname=centos7.2-x86_64
+osname=Linux
+osvers=centos7.2
+otherpkgdir=/install/post/otherpkgs/centos7.2/x86_64
+permission=755
+pkgdir=/install/centos7.2/x86_64
+pkglist=/install/groups/netnode/env/compute.centos7.pkglist
+postinstall=/install/groups/netnode/env/compute.centos7.postinstall
+profile=compute
+provmethod=netboot
+rootimgdir=/install/groups/netnode
+synclists=/opt/kxcat/share/hpc_syncfile
+</pre>
+
+=== modify exlist file ===
+remove a list or add a list after "+" symbol.
+<pre class="shell">
+# vi /install/groups/netnode/env/compute.centos7.exlist
+./boot* <== define exclude a directory list
+./usr/share/wallpapers/RHEL6/contents/images*
+./usr/include*
+./usr/lib/locale*
+./usr/lib64/perl5/Encode/CN*
+./usr/lib64/perl5/Encode/JP*
+~~~
+./usr/share/i18n*
++./usr/share/i18n/en_US* <== Add a directory/file to include directory list in the exclude directory.
+~~~
+</pre>
+
+=== rebuild diskless image file only ===
+<pre class="shell">
+# kxcat update netnode -RI
+Rebuild root image file
+Packing contents of /install/groups/netnode/rootimg
+archive method:cpio
+compress method:gzip
+</pre>
+
+=== reboot the hosts ===
+The host will has the file or directory.
