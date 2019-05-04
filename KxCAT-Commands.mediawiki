@@ -121,3 +121,86 @@ provmethod=netboot
 rootimgdir=/install/groups/netnode
 synclists=/opt/kxcat/share/hpc_syncfile
 </pre>
+
+== Images ==
+=== image name rule ===
+<pre class="shell">
+<OS version>-<boot type>-<node type>
+<boot type>
+install : Install Package to local HDD on compute node
+netboot : make a disk-less boot image on mgt node and compute node boot with disk-less from mgt node
+</pre>
+
+=== display image list ===
+<pre class="shell">
+# kxcat images
+centos7.4-x86_64-install-compute (osimage)
+centos7.4-x86_64-netboot-compute (osimage)
+centos7.4-x86_64-statelite-compute (osimage)
+netnode (osimage)
+</pre>
+
+=== display detail image information ===
+<pre class="shell">
+# kxcat images netnode
+Object name: netnode
+exlist=/install/groups/netnode/env/compute.centos7.exlist
+imagetype=linux
+osarch=x86_64
+osdistroname=centos7.4-x86_64
+osname=Linux
+osvers=centos7.4
+otherpkgdir=/install/post/otherpkgs/centos7.4/x86_64
+permission=755
+pkgdir=/install/centos7.4/x86_64
+pkglist=/install/groups/netnode/env/compute.centos7.pkglist
+postinstall=/install/groups/netnode/env/compute.centos7.postinstall
+profile=compute
+provmethod=netboot
+rootimgdir=/install/groups/netb
+synclists=/opt/kxcat/share/hpc_syncfile
+</pre>
+
+== hosts ==
+=== display whole hosts name ===
+<pre class="shell">
+$ kxcat hosts
+    hostname    BMC IP  Node IP          Node MAC
+netnode−0001 10.16.1.1 10.4.2.1 0b:c4:7a:ae:f3:51
+netnode−0002 10.16.1.2 10.4.2.2 0b:c4:7a:ae:f3:43
+netnode−0003 10.16.1.3 10.4.2.3 ab:1f:6b:a0:93:9c
+   test−0001 10.16.1.4 10.4.1.1 0c:c4:7a:a3:fe:5a
+</pre>
+
+=== display host list by group ===
+<pre class="shell">
+$ kxcat hosts netnode
+    hostname    BMC IP  Node IP          Node MAC
+netnode−0001 10.16.1.1 10.4.2.1 0b:c4:7a:ae:f3:51
+netnode−0002 10.16.1.2 10.4.2.2 0b:c4:7a:ae:f3:43
+netnode−0003 10.16.1.3 10.4.2.3 ab:1f:6b:a0:93:9c
+</pre>
+
+
+=== display detail host information ===
+# kxcat hosts netnode-0001
+Object name: netnode-0001
+arch=x86_64
+bmc=10.16.1.1
+bmcpassword=hpc
+bmcusername=hpc
+currstate=netboot centos7.4-x86_64-compute
+groups=all,netb
+id=1
+ip=10.4.2.1
+mac=0b:c4:7a:ae:f3:51
+mgt=ipmi
+netboot=xnba
+os=centos7.4
+postbootscripts=otherpkgs
+postscripts=syslog,remoteshell,syncfiles
+profile=compute
+provmethod=netnode
+status=booted
+statustime=01-13-2018 06:16:34
+</pre>
