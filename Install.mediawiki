@@ -73,7 +73,7 @@ n00004  netnode−0001                 netboot ipmi booted
 
 <pre class="bash">
 $ kxcat hosts
-    hostname     BMC IP  Node IP          Node MAC
+    hostname    BMC IP  Node IP          Node MAC
 netnode−0001 10.16.1.1 10.4.2.1 0b:c4:7a:ae:f3:51
 netnode−0002 10.16.1.2 10.4.2.2 0b:c4:7a:ae:f3:43
 netnode−0003 10.16.1.3 10.4.2.3 ab:1f:6b:a0:93:9c
