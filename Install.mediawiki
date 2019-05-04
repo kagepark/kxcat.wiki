@@ -80,7 +80,12 @@ netnode−0003 10.16.1.3 10.4.2.3 ab:1f:6b:a0:93:9c
    test−0001 10.16.1.4 10.4.1.1 0c:c4:7a:a3:fe:5a
 </pre>
 
-== Install ==
+== Change directory ==
+<pre class="bash">
+# cd sbin
+</pre>
+
+== Run Install Script ==
 <pre class="bash>
 # ./install_xcat.sh
 mgt
@@ -154,4 +159,33 @@ Setup n00001
 Setup n00002
 1 object definitions have been created or modified.
 ~~~~
+</pre>
+
+= Uninstallation =
+== Change directory ==
+<pre class="shell">
+# cd sbin
+</pre>
+
+== run Uninstall script ==
+<pre class="shell">
+# ./uninstall_xcat.sh
+Are you sure remove xCAT and KxCAT (y/[n])?y
+Power off whole nodes
+Remove nodes
+Handling localhost in /etc/hosts.
+Handling mgt in /etc/hosts.
+Getting reverse zones, this may take several minutes for a large cluster.
+Completed getting reverse zones.
+Updating zones.
+Completed updating zones.
+Restarting named
+Restarting named complete
+Updating DNS records, this may take several minutes for a large cluster.
+Completed updating DNS records.
+DNS setup is completed
+Stop daemons
+Uninstall xCAT
+Stopping xcatd (via systemctl): [ OK ]
+Stopping conserver (via systemctl): [ OK ]
 </pre>
