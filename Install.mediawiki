@@ -130,7 +130,7 @@ Dependency Installed:
 xCAT-probe.noarch 4:2.13.9-snap201712150716
 Complete!
 xCAT has been installed!
-========================
+
 If this is the very first time xCAT has been installed, run the following
 commands to set environment variables into your PATH:
 For sh:
