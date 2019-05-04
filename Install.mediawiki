@@ -146,4 +146,12 @@ Renamed existing dhcp configuration file to /etc/dhcp/dhcpd.conf.xcatbak
 The dhcp server must be restarted for OMAPI function to work
 Copying media to /install/centos7.4/x86_64
 Media copy operation successful
+centos7.4-x86_64-install-compute (osimage)
+centos7.4-x86_64-netboot-compute (osimage)
+centos7.4-x86_64-statelite-compute (osimage)
+Setup n00001
+1 object definitions have been created or modified.
+Setup n00002
+1 object definitions have been created or modified.
+~~~~
 </pre>
