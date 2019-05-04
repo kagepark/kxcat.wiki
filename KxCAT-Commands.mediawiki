@@ -1,0 +1,123 @@
+== Usage ==
+<pre class="shell">
+# kxcat <command> [<arg1> <arg2> ...]
+</pre>
+
+== Help ==
+<pre class="shell">
+# kxcat help
+command help based on grouped xCAT functionings
+# Display information
+nodes # shows node list
+groups # Show group list or info
+images # Show base image list or info
+hosts # show host list or info
+#Images
+make_image <iso file> # build image from ISO file
+remove_image <image name> # remove image
+change image <image name> # change base OS image's information
+chroot <image name> # configure netboot(disk-less) image
+import_img <image name> <img file> # Import <img file> to <image name>
+export_img <image name> <img file> # Export <image name> to <img file>
+#groups
+define # define group to nodes
+free # undefine group to nodes
+clone # clone group
+make # make new group
+remove # remove a group
+#Node
+add_node <node name> <hostname> <ip> <mac> # Add a new node
+del_node <node name> # remove the node
+#Host
+change node # change node's information
+updatenode # Update information to node
+update # Update information to node or group
+power # compute node's power handle
+console # compute node's console (Exit: Control + e + c + .)
+clone_host <base host> <hostname> <ip> <mac> # clone to host from <base host> template
+#tools
+backup # Backup DB
+restore # Restore DB
+sh # remote shell
+cp # copy from MGT to remote node
+ping # ping to multi node
+check # Check basic information
+top # Check cpu utils
+ctemp # Check cpu temperature
+#SLURM
+qstat # Queue state, same as sjstat
+qsub # Submit queue, same as sbatch
+qdel # Delete queue, same as scancel
+slurm_restart # restart SLURM daemons
+slurm_clean # change to normal state
+slurm_drain # change to maintain state
+slurm_check # Check slurm daemon environment
+add_nodes # Add nodes to Queue name(partition)
+del_nodes # Del nodes from Queue name(partition)
+del_queue # remove Queue name(partition)
+add_queue # Add Queue (partition)
+queue_sample # make a sample batch job file
+#Logs
+Look /var/log/xcat directory
+Usage: kxcat command [<arg1> <arg2>....]
+</pre>
+
+== nodes ==
+MGT server will not included in the node list.
+=== whole list ===
+<pre class="shell">
+# kxcat nodes
+ Nodes     Hostname   Alias       Mode H.C. OS State
+n00001 netnode-0002            netboot ipmi   booted
+n00002 netnode-0003            netboot ipmi   booted
+n00003    test-0001               boot ipmi   booted
+n00004 netnode-0001            netboot ipmi   booted
+</pre>
+
+=== Display selected group list ===
+<pre class="shell">
+# kxcat nodes netnode
+ Nodes     Hostname   Alias       Mode H.C. OS State
+n00001 netnode-0002            netboot ipmi   booted
+n00002 netnode-0003            netboot ipmi   booted
+n00004 netnode-0001            netboot ipmi   booted
+</pre>
+
+=== Display selected nodes list ===
+<pre class="shell">
+# kxcat nodes netnode-0002 netnode-0001
+ Nodes     Hostname   Alias       Mode H.C. OS State
+n00001 netnode-0002            netboot ipmi   booted
+n00004 netnode-0001            netboot ipmi   booted
+</pre>
+
+== groups ==
+=== Display group list ===
+<pre class="shell">
+# kxcat groups
+test (group)
+netnode (group)
+</pre>
+
+=== Display detail group information ===
+<pre class="shell">
+# kxcat groups netnode
+grouptype=static
+ip=|10.4.((($1/256)%256)+0).(($1%256)+200)|
+members=netnode-0001,netnode-0002,netnode-0003
+exlist=/install/groups/netnode/env/compute.centos7.exlist
+imagetype=linux
+osarch=x86_64
+osdistroname=centos7.4-x86_64
+osname=Linux
+osvers=centos7.4
+otherpkgdir=/install/post/otherpkgs/centos7.4/x86_64
+permission=755
+pkgdir=/install/centos7.4/x86_64
+pkglist=/install/groups/netnode/env/compute.centos7.pkglist
+postinstall=/install/groups/netnode/env/compute.centos7.postinstall
+profile=compute
+provmethod=netboot
+rootimgdir=/install/groups/netnode
+synclists=/opt/kxcat/share/hpc_syncfile
+</pre>
