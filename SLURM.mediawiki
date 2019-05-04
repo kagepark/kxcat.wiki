@@ -72,8 +72,8 @@ Gres=(null) Reservation=(null)
 OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
 Command=/global/work/hpcg/hpcg/build/bin/hpcg_ib.q
 WorkDir=/global/work/hpcg/hpcg/build/bin
-StdErr=/global/work/hpcg/hpcg/build/bin/test-srun.155.err
+StdErr=/global/work/hpcg/hpcg/build/bin/test-srun.133.err
 StdIn=/dev/null
-StdOut=/global/work/hpcg/hpcg/build/bin/test-srun.155.out
+StdOut=/global/work/hpcg/hpcg/build/bin/test-srun.133.out
 Power=
 </pre>
