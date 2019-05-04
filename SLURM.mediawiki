@@ -1,0 +1,79 @@
+This function should be need installed MUNGE/SLURM
+If not installed SLURM then this function will not work.
+== Queue status ==
+<pre class="shell">
+# kxcat qstat
+PARTITION AVAIL TIMELIMIT NODES STATE NODELIST
+test.q*      up  infinite     1 down* mgt
+test.q*      up  infinite     2 drain netnode-[0002-0003]
+test.q*      up  infinite     1 alloc netnode-[0001]
+
+Scheduling pool data:
+-------------------------------------------------------------
+Pool        Memory  Cpus Total Usable Free Other Traits
+-------------------------------------------------------------
+test.q*        1Mb    10     8      3    0
+Running job data:
+----------------------------------------------------------------------
+JobID User Nodes   Pool Status Used  Master/Other
+----------------------------------------------------------------------
+136   root     3 test.q     PD  0:00  (Resources)
+133   root     3 test.q      R  1:39  netnode-0001
+</pre>
+
+
+== display Queue's start time ==
+<pre class="shell">
+# kxcat qstat -l
+PARTITION AVAIL TIMELIMIT NODES STATE NODELIST
+test.q*      up  infinite     1 down* mgt
+test.q*      up  infinite     2 drain netnode-[0002-0003]
+test.q*      up  infinite     1 alloc netnode-[0001]
+
+Scheduling pool data:
+-----------------------------------------------------------------------------
+                         Total Usable  Free  Node  Time  Other
+Pool        Memory  Cpus Nodes  Nodes Nodes Limit Limit Traits
+-----------------------------------------------------------------------------
+test.q*        1Mb    10     8      3     0 UNLIM   UNLIM
+
+Running job data:
+-----------------------------------------------------------------------------
+                                 Time       Time           Time
+JobID User Nodes   Pool Status   Used      Limit        Started  Master/Other
+-----------------------------------------------------------------------------
+136   root     3 test.q     PD   0:00  UNLIMITED            N/A (Resources)
+133   root     3 test.q      R   1:39  UNLIMITED 03-08T23:37:12 netnode-0001
+</pre>
+
+== Queue detail information ==
+<pre class="shell">
+# kxcat qstat -f 133
+JobId=133 JobName=pingj
+UserId=root(0) GroupId=root(0) MCS_label=N/A
+Priority=4294901720 Nice=0 Account=(null) QOS=(null)
+JobState=RUNNING Reason=None Dependency=(null)
+Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+RunTime=00:00:17 TimeLimit=UNLIMITED TimeMin=N/A
+SubmitTime=2018-03-08T23:37:10 EligibleTime=2018-03-08T37:37:13
+StartTime=2018-03-08T23:37:11 EndTime=Unknown Deadline=N/A
+PreemptTime=None SuspendTime=None SecsPreSuspend=0
+LastSchedEval=2018-03-08T23:37:11
+Partition=test.q AllocNode:Sid=mgt:45157
+ReqNodeList=(null) ExcNodeList=(null)
+NodeList=netnode-[0001-0003]
+BatchHost=netnode-0001
+NumNodes=3 NumCPUs=30 NumTasks=3 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+TRES=cpu=30,node=3,billing=30
+Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+MinCPUsNode=1 MinMemoryNode=0 MinTmpDiskNode=0
+Features=(null) DelayBoot=00:00:00
+Gres=(null) Reservation=(null)
+OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+Command=/global/work/hpcg/hpcg/build/bin/hpcg_ib.q
+WorkDir=/global/work/hpcg/hpcg/build/bin
+StdErr=/global/work/hpcg/hpcg/build/bin/test-srun.155.err
+StdIn=/dev/null
+StdOut=/global/work/hpcg/hpcg/build/bin/test-srun.155.out
+Power=
+</pre>
